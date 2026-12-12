@@ -48,7 +48,7 @@ def make_chart(df):
                       opacity=0.25, line_width=0, row=row, col=1)
 
     # legend entries for the shaded areas
-    for name, color in [("excluded day", "rgba(255,0,0,0.3)"),
+    for name, color in [("excluded day", "rgba(255,165,0,0.3)"),
                         ("Building the baseline", "rgba(128,128,128,0.4)"),
                         ("Sweet spot", "rgba(0,255,0,0.2)")]:
         fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=name,
