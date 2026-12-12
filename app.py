@@ -50,7 +50,7 @@ def make_chart(df):
     # legend entries for the shaded areas
     for name, color in [("excluded day", "rgba(255,0,0,0.3)"),
                         ("Building the baseline", "rgba(128,128,128,0.4)"),
-                        ("Sweet sport", "rgba(0,255,0,0.2)")]:
+                        ("Sweet spot", "rgba(0,255,0,0.2)")]:
         fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=name,
                                  marker=dict(symbol="square", size=14, color=color)), row=1, col=1)
 
