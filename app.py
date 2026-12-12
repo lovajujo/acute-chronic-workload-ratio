@@ -64,11 +64,11 @@ def make_chart(df):
 df = add_ewma(load_daily())
 
 st.title("Acute:chronic workload ratio from heart rate")
-st.write("My daily training load from heart rate (Garmin and Polar, all activity types), "
-         "shown as an EWMA acute:chronic workload ratio from April 2025 to April 2026.")
+st.write("My daily training load from heart rate (Garmin watch and Polar Team Pro: football trainings, runs, rides, gym sessions), "
+         "shown as acute:chronic workload ratio from April 2025 to April 2026.")
 
 st.plotly_chart(make_chart(df), width="stretch", theme=None)  # theme=None: same look as the notebook
-st.caption("Red: excluded days (heart rate covered less than 80% of a session, so the load is unknown). "
+st.caption("Red: excluded days (heart rate measurement error). "
            "Grey: Building the baseline (data starts 19 Mar 2025).")
 
 st.subheader("Heart-rate bands (HRmax 195 bpm)")
@@ -76,9 +76,9 @@ st.dataframe(pd.DataFrame({
     "Band": [1, 2, 3, 4, 5, 6, 7],
     "% of HRmax": ["25-45", "45-55", "55-65", "65-75", "75-85", "85-95", "95-105"],
     "Weight": ["x1", "x1", "x1.2", "x1.5", "x2.2", "x4.5", "x9"],
-}), hide_index=True)
+}), width='content', hide_index=True)
 
-st.subheader("The EWMA model")
+st.subheader("The ACWR model")
 st.markdown("""
 Each day's load is the minutes spent in each heart-rate band times the band's weight, added up over that day's sessions.
 
