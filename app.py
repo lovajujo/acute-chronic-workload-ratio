@@ -91,4 +91,4 @@ $$EWMA_t = \\alpha \\cdot load_t + (1-\\alpha) \\cdot EWMA_{t-1}, \\qquad \\alph
 - **Chronic load:** N = 28 days
 - **ACWR = EWMA7 / EWMA28.** 
 """)
-st.caption("Murray NB, Gabbett TJ, Townshend AD, et alCalculating acute:chronic workload ratios using exponentially weighted moving averages provides a more sensitive indicator of injury likelihood than rolling averagesBritish Journal of Sports Medicine 2017;51:749-754")
+st.caption("*Murray NB, Gabbett TJ, Townshend AD, et alCalculating acute:chronic workload ratios using exponentially weighted moving averages provides a more sensitive indicator of injury likelihood than rolling averagesBritish Journal of Sports Medicine 2017;51:749-754")
