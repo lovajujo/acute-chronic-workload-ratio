@@ -1,13 +1,16 @@
 # ACWR from heart rate
 
 Acute:chronic workload ratio (EWMA) from my Garmin and Polar activities, all activity types.
-The page shows April 2025 to April 2026: **[index.html](index.html)** (GitHub Pages).
+The Streamlit app shows my daily training load from heart rate, the 7-day and 28-day EWMA and the ACWR from April 2025 to April 2026.
+
+The app is deployed on Streamlit Community Cloud: (link coming soon)
 
 ## Files
 
+- `app.py`: the Streamlit app (chart, heart-rate bands, EWMA model).
+- `requirements.txt`: Python packages for the app.
 - `build_daily_load.py`: reads the activity files and writes the daily load.
-- `acwr_portfolio.ipynb`: EWMA, ACWR and the charts.
-- `index.html`: the notebook exported to HTML.
+- `acwr_ewma.ipynb`: the same EWMA, ACWR and chart as a notebook.
 - `data/daily_load.csv`: date, minutes in heart-rate bands 1-7, `hr_exertion`, `excluded`.
 - `data/excluded_sessions.csv`: sessions left out because of poor heart-rate coverage.
 
@@ -19,15 +22,28 @@ The page shows April 2025 to April 2026: **[index.html](index.html)** (GitHub Pa
 4. Remove duplicates (same session on Polar and Garmin): the copy with good coverage wins, then Polar over Garmin.
 5. Exclude a session if heart rate covers less than 80% of its timer time. Its whole day becomes missing, not 0.
 6. HR exertion = minutes in each band x weight (HRmax 195): 25-45% x1, 45-55% x1, 55-65% x1.2, 65-75% x1.5, 75-85% x2.2, 85-95% x4.5, 95-105% x9. Days without sessions are rest days (0).
-7. In the notebook: EWMA 7 and 28 days (`ewm(alpha=2/(N+1), adjust=False)`) with excluded days removed, ACWR = EWMA7 / EWMA28.
+7. EWMA 7 and 28 days (`ewm(alpha=2/(N+1), adjust=False)`) with excluded days removed, ACWR = EWMA7 / EWMA28. Days before 2025-04-16 are marked "Building the baseline (data starts 19 Mar 2025)".
 
-## Run
+## Rebuild the CSV
 
 ```bash
-pip install fitdecode pandas plotly nbconvert ipykernel
-python build_daily_load.py path/to/activity/files
-jupyter nbconvert --to notebook --execute --inplace acwr_portfolio.ipynb
-jupyter nbconvert --to html acwr_portfolio.ipynb --output index
+pip install fitdecode
 ```
 
-Raw activity files contain GPS and are never committed (see `.gitignore`).
+```bash
+python build_daily_load.py path/to/activity/files
+```
+
+This rewrites `data/daily_load.csv` and `data/excluded_sessions.csv`.
+
+## Run the app locally
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+streamlit run app.py
+```
+
+Raw activity files contain GPS and are never committed (`.gitignore` blocks `.fit`, `.tcx`, `.gpx` and `.gz`).
