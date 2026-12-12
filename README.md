@@ -1,22 +1,22 @@
 # ACWR from heart rate
 
-Acute:chronic workload ratio (EWMA) from my Garmin and Polar activities, all activity types.
-The Streamlit app shows my daily training load from heart rate, the 7-day and 28-day EWMA and the ACWR from April 2025 to April 2026.
+Acute:chronic workload ratio (EWMA) from Garmin and Polar activities (football, run, ride, gym sessions).
+The Streamlit app shows the daily training load from heart rate, the 7-day acute load, 28-day chronic load and the ACWR from April 2025 to April 2026.
 
-The app is deployed on Streamlit Community Cloud: (link coming soon)
+The app is deployed on Streamlit Community Cloud
 
 ## Files
 
 - `app.py`: the Streamlit app (chart, heart-rate bands, EWMA model).
 - `requirements.txt`: Python packages for the app.
 - `build_daily_load.py`: reads the activity files and writes the daily load.
-- `acwr_ewma.ipynb`: the same EWMA, ACWR and chart as a notebook.
+- `acwr_ewma.ipynb`: the same in a notebook.
 - `data/daily_load.csv`: date, minutes in heart-rate bands 1-7, `hr_exertion`, `excluded`.
 - `data/excluded_sessions.csv`: sessions left out because of poor heart-rate coverage.
 
 ## Method
 
-1. Parse FIT / TCX / GPX files (also `.gz`): time and heart rate only, never GPS.
+1. Parse FIT / TCX / GPX files (also `.gz`): time and heart rate only.
 2. Count only time while the watch timer runs (FIT timer events, TCX laps). Inside the timer a heart-rate value lasts until the next sample for up to 60 s (Garmin) or 10 s (Polar); longer gaps are missing. Files without a timer split at gaps over 30 s.
 3. Use sessions from 2025-03-19 (local day, Europe/Budapest).
 4. Remove duplicates (same session on Polar and Garmin): the copy with good coverage wins, then Polar over Garmin.
