@@ -69,8 +69,8 @@ st.write("My daily training load from heart rate (Garmin watch and Polar Team Pr
          "shown as acute:chronic workload ratio from April 2025 to April 2026.")
 
 st.plotly_chart(make_chart(df), width="stretch", theme=None)  # theme=None: same look as the notebook
-st.caption("Excluded days: if heart rate covered less than 80% of a session, that day's load is unknown. Such days are taken",
-"out of the series before the EWMA is calculated, so they do not change it, and no value is shown on them. They are",
+st.caption("Excluded days: if heart rate covered less than 80% of a session, that day's load is unknown. Such days are taken
+"out of the series before the EWMA is calculated, so they do not change it, and no value is shown on them. They are
 "not treated as rest days." )
 
 
@@ -82,8 +82,7 @@ st.dataframe(pd.DataFrame({
 }), width='content', hide_index=True)
 
 st.subheader("The ACWR model")
-st.markdown("""
-Each day's load is the HR exertion: minutes spent in each heart-rate band times the band's weight, added up over that day's sessions.
+st.markdown("""Each day's load is the HR exertion: minutes spent in each heart-rate band times the band's weight, added up over that day's sessions.
 
 An **exponentially weighted moving average (EWMA)** gives recent days more weight than older days:
 
@@ -92,4 +91,4 @@ $$EWMA_t = \\alpha \\cdot load_t + (1-\\alpha) \\cdot EWMA_{t-1}, \\qquad \\alph
 - **Acute load:** N = 7 days
 - **Chronic load:** N = 28 days
 - **ACWR = EWMA7 / EWMA28.** 
-)
+""")
