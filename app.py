@@ -32,7 +32,7 @@ def make_chart(df):
     half_day = pd.Timedelta(hours=12)
 
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.06, row_heights=[0.6, 0.4])
-    fig.add_trace(go.Bar(x=m.index, y=m["hr_exertion"], name="daily load", marker_color="#9db4d6"), row=1, col=1)
+    fig.add_trace(go.Bar(x=m.index, y=m["hr_exertion"], name="daily load", marker_color="#27BBF5"), row=1, col=1)
     fig.add_trace(go.Scatter(x=m.index, y=m["ewma7"], name="acute load", line=dict(color="red")), row=1, col=1)
     fig.add_trace(go.Scatter(x=m.index, y=m["ewma28"], name="chronic load", line=dict(color="blue")), row=1, col=1)
     fig.add_trace(go.Scatter(x=m.index, y=m["acwr"], name="ACWR", line=dict(color="black")), row=2, col=1)
