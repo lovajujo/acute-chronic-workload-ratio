@@ -33,8 +33,8 @@ def make_chart(df):
 
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.06, row_heights=[0.6, 0.4])
     fig.add_trace(go.Bar(x=m.index, y=m["hr_exertion"], name="daily load", marker_color="#9db4d6"), row=1, col=1)
-    fig.add_trace(go.Scatter(x=m.index, y=m["ewma7"], name="acute load", line=dict(color="#d62728")), row=1, col=1)
-    fig.add_trace(go.Scatter(x=m.index, y=m["ewma28"], name="chronic load", line=dict(color="#1f3b73")), row=1, col=1)
+    fig.add_trace(go.Scatter(x=m.index, y=m["ewma7"], name="acute load", line=dict(color="red")), row=1, col=1)
+    fig.add_trace(go.Scatter(x=m.index, y=m["ewma28"], name="chronic load", line=dict(color="blue")), row=1, col=1)
     fig.add_trace(go.Scatter(x=m.index, y=m["acwr"], name="ACWR", line=dict(color="black")), row=2, col=1)
 
     # 0.8-1.3 reference band (context only)
@@ -43,12 +43,12 @@ def make_chart(df):
     # excluded days (red) and the baseline period (grey), shaded in both rows
     for row in (1, 2):
         for d in m.index[m["excluded"] == 1]:
-            fig.add_vrect(x0=d - half_day, x1=d + half_day, fillcolor="orange", opacity=0.3, line_width=0, row=row, col=1)
+            fig.add_vrect(x0=d - half_day, x1=d + half_day, fillcolor="orange",  line_width=0, row=row, col=1)
         fig.add_vrect(x0=start - half_day, x1=pd.Timestamp("2025-04-15") + half_day, fillcolor="grey",
                       opacity=0.25, line_width=0, row=row, col=1)
 
     # legend entries for the shaded areas
-    for name, color in [("excluded day", "rgba(255,165,0,0.3)"),
+    for name, color in [("excluded day", "rgba(255,165,0,0)"),
                         ("Building the baseline", "rgba(128,128,128,0.4)"),
                         ("Sweet spot", "rgba(0,255,0,0.2)")]:
         fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=name,
@@ -91,4 +91,4 @@ $$EWMA_t = \\alpha \\cdot load_t + (1-\\alpha) \\cdot EWMA_{t-1}, \\qquad \\alph
 - **Chronic load:** N = 28 days
 - **ACWR = EWMA7 / EWMA28.** 
 """)
-st.caption("*Murray NB, Gabbett TJ, Townshend AD, et alCalculating acute:chronic workload ratios using exponentially weighted moving averages provides a more sensitive indicator of injury likelihood than rolling averagesBritish Journal of Sports Medicine 2017;51:749-754")
+st.caption("*Murray NB, Gabbett TJ, Townshend AD, et al. Calculating acute:chronic workload ratios using exponentially weighted moving averages provides a more sensitive indicator of injury likelihood than rolling averages. British Journal of Sports Medicine 2017;51:749-754")
