@@ -69,9 +69,10 @@ st.write("My daily training load from heart rate (Garmin watch and Polar Team Pr
          "shown as acute:chronic workload ratio from April 2025 to April 2026.")
 
 st.plotly_chart(make_chart(df), width="stretch", theme=None)  # theme=None: same look as the notebook
-st.caption("Excluded days: if heart rate covered less than 80% of a session, that day's load is unknown. Such days are taken
-out of the series before the EWMA is calculated, so they do not change it, and no value is shown on them. They are
-not treated as rest days. ")
+st.caption("Excluded days: if heart rate covered less than 80% of a session, that day's load is unknown. Such days are taken"
+"out of the series before the EWMA is calculated, so they do not change it, and no value is shown on them. They are"
+"not treated as rest days." )
+
 
 st.subheader("Heart-rate bands for HR exertion")
 st.dataframe(pd.DataFrame({
