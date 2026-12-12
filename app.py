@@ -43,12 +43,12 @@ def make_chart(df):
     # excluded days (red) and the baseline period (grey), shaded in both rows
     for row in (1, 2):
         for d in m.index[m["excluded"] == 1]:
-            fig.add_vrect(x0=d - half_day, x1=d + half_day, fillcolor="orange",  line_width=0, row=row, col=1)
+            fig.add_vrect(x0=d - half_day, x1=d + half_day, fillcolor="orange", opacity=0.5, line_width=0, row=row, col=1)
         fig.add_vrect(x0=start - half_day, x1=pd.Timestamp("2025-04-15") + half_day, fillcolor="grey",
                       opacity=0.25, line_width=0, row=row, col=1)
 
     # legend entries for the shaded areas
-    for name, color in [("excluded day", "rgba(255,165,0,0)"),
+    for name, color in [("excluded day", "rgba(255,165,0,0.5)"),
                         ("Building the baseline", "rgba(128,128,128,0.4)"),
                         ("Sweet spot", "rgba(0,255,0,0.2)")]:
         fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=name,
